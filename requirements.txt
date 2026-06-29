@@ -1,0 +1,6 @@
+torch>=2.0.0
+tokenizers>=0.15.0
+datasets>=2.14.0
+transformers>=4.40.0
+accelerate>=0.28.0
+discord.py>=2.3.0

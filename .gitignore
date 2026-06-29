@@ -1,0 +1,19 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# Model Weights and caches
+*.safetensors
+*.bin
+*.h5
+test_data.txt
+
+# Keys and Secrets
+.env
+secret*.txt
