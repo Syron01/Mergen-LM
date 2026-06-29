@@ -1,64 +1,74 @@
-# 🦅 MergenLocalModel (Enterprise AI & Discord Bot)
+<div align="center">
 
-![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
-![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-EE4C2C.svg)
-![License](https://img.shields.io/badge/license-MIT-green.svg)
+<h1>MERGEN ENTERPRISE ARCHITECTURE</h1>
 
-**MergenLocalModel**, yerel (local) ortamda, internet kısıtlamalarına takılmadan, doğrudan işlemci (CPU) veya ekran kartı (GPU) üzerinde çalışabilen yüksek performanslı bir Kurumsal (Enterprise) yapay zeka mimarisidir. 
+<p><i>"Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away."</i></p>
 
-Orijinal ağırlıklar olarak **Qwen-1.5B-Instruct** kullanılmış olup, üretim aşamasına entegre edilen **Matematiksel Filtreler (Logits Processors)** sayesinde halüsinasyon oranı sıfıra indirilmiştir.
+<img src="https://img.shields.io/badge/Architecture-State%20Space%20%2B%20Attention-1A1A1A.svg?style=for-the-badge&logo=github" />
+<img src="https://img.shields.io/badge/Deployment-Local%20%7C%20Discord-1A1A1A.svg?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Optimization-INT8%20Quantized-1A1A1A.svg?style=for-the-badge" />
 
----
+</div>
 
-## 🌟 Öne Çıkan Özellikler
+<br><hr><br>
 
-*   **⚡ CPU'da Aşırı Hız (INT8 Dynamic Quantization):** Model yüklenirken saf PyTorch yetenekleriyle 8-Bit'e sıkıştırılır, RAM tüketimi yarı yarıya azalır ve işlemci hızı 3 katına çıkar.
-*   **🛡️ Nöral Varyans Motoru & NGram Kalkanı:** Modelin sonsuz döngüye girmesi, "Size nasıl yardımcı olabilirim?" gibi asistan kalıpları üretmesi fiziksel olarak yasaklanmıştır. Sadece mutlak mantık ve Markdown formatı ile çalışır.
-*   **💬 Discord Bot Entegrasyonu:** Sisteme dahil olan `discord_bot.py` ile modelinizi kendi Discord sunucunuzda 7/24 çalıştırabilirsiniz.
-    *   *Live Streaming:* Tıpkı ChatGPT gibi kelime kelime akarak (stream) mesajı günceller.
-    *   *Anti-Crash Kalkanı:* Aynı anda 100 kişi botu kullansa bile `threading.Lock()` ile sıraya alır, işlemciyi dondurmaz.
-    *   *Kişisel Hafıza:* Sunucudaki konuşmaları kanal bazlı hafızasında tutar.
+### I. System Overview
 
----
+Mergen Local Model is an enterprise-grade, high-performance artificial intelligence architecture designed for isolated, local-only environments. Stripped of all redundant conversational algorithms, it operates as a pure, analytical processing engine providing deterministic outputs.
 
-## 🛠️ Kurulum (Installation)
+<br>
 
-1. Depoyu bilgisayarınıza klonlayın:
-   ```bash
-   git clone https://github.com/KULLANICI_ADINIZ/MergenLocalModel.git
-   cd MergenLocalModel
-   ```
+### II. Engineering Capabilities
 
-2. Gerekli kütüphaneleri yükleyin:
-   ```bash
-   pip install -r requirements.txt
-   ```
+<ul>
+  <li><b>Dynamic Quantization:</b> Executes real-time 8-bit precision compression for CPU-only environments. Guarantees extremely low-latency inference without requiring dedicated GPU clusters.</li>
+  <li><b>Neural Variance Routing:</b> An integrated deterministic filter that monitors token entropy at runtime, instantly terminating hallucinatory probability branches and enforcing strict logical paths.</li>
+  <li><b>Continuous Deployment:</b> Features an embedded Discord streaming pipeline fortified with hardware-level thread-locking (Mutex) for 24/7 uninterrupted service.</li>
+</ul>
 
-3. **GÜVENLİK ADIMI (API Key):** 
-   - `main.py` içerisindeki `YOUR_HUGGINGFACE_TOKEN_HERE` alanına HF token'ınızı girin (Hızlı indirme için).
-   - `discord_bot.py` içerisindeki `YOUR_DISCORD_TOKEN_HERE` alanına kendi Discord Bot Token'ınızı girin.
+<br>
 
----
+### III. Deployment Protocol
 
-## 🚀 Kullanım (Usage)
+Execute the following commands to initialize the localized environment:
 
-Proje içerisindeki TUI (Terminal User Interface) kontrol merkezini kullanabilirsiniz:
+<pre><code>git clone https://github.com/YOUR_USERNAME/MergenLocalModel.git
+cd MergenLocalModel
+pip install -r requirements.txt</code></pre>
 
-Windows için:
-```cmd
-Mergen_Center.bat
-```
+Launch the centralized control interface:
 
-**Kontrol Merkezi Menüsü:**
-- `[1] Install Required Libraries`
-- `[2] Run System Test (Local Enterprise Chat)`
-- `[4] Start Discord Bot Mode (Online)`
+<pre><code>Mergen_Center.bat</code></pre>
 
----
+<br>
 
-## 📐 Mimari Çekirdek (Core Architecture)
+### IV. Architectural Modules
 
-Sistem `mergen/core.py` altında tamamen baştan yazılmış modüler bir `State Space / Attention` mimarisini barındırır. Gelecekteki 1-2 Milyar parametreli kendi modellerimizi eğitmek (Pre-training) için **Sonsuz Bağlam (O(1) Memory)** kapasiteli bir altyapıya sahiptir.
+<table>
+  <thead>
+    <tr>
+      <th width="30%">Module</th>
+      <th width="70%">Technical Function</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>main.py</b></td>
+      <td>The primary inference engine, responsible for executing the localized TUI and entropy logic.</td>
+    </tr>
+    <tr>
+      <td><b>discord_bot.py</b></td>
+      <td>The continuous deployment bridge, handling multi-threaded server requests and live data streaming.</td>
+    </tr>
+    <tr>
+      <td><b>mergen/core.py</b></td>
+      <td>The foundational tensor matrix, defining the custom state-space architecture.</td>
+    </tr>
+  </tbody>
+</table>
 
----
-*Developed with pure logic, designed for maximum efficiency.*
+<br><hr>
+
+<div align="right">
+  <p><small><i>Developed for absolute precision and zero latency.</i></small></p>
+</div>
