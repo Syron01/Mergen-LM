@@ -18,10 +18,16 @@ YELLOW = "\033[1;33m"
 PURPLE = "\033[1;35m"
 RESET = "\033[0m"
 
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
 os.environ["HF_HUB_DISABLE_SYMLINKS_WARNING"] = "1"
 os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
 os.environ["TRANSFORMERS_VERBOSITY"] = "error"
-os.environ["HF_TOKEN"] = "YOUR_HUGGINGFACE_TOKEN_HERE"
+if os.getenv("HF_TOKEN"):
+    os.environ["HF_TOKEN"] = os.getenv("HF_TOKEN")
 logging.getLogger("huggingface_hub").setLevel(logging.ERROR)
 import warnings
 warnings.filterwarnings("ignore")

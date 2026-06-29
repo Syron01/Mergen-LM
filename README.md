@@ -1,74 +1,75 @@
 <div align="center">
 
-<h1>MERGEN ENTERPRISE ARCHITECTURE</h1>
+<h1>Mergen</h1>
 
-<p><i>"Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away."</i></p>
+<p><i>"Mükemmellik, eklenecek bir şey kalmadığında değil, çıkarılacak bir şey kalmadığında elde edilir."</i></p>
 
-<img src="https://img.shields.io/badge/Architecture-State%20Space%20%2B%20Attention-1A1A1A.svg?style=for-the-badge&logo=github" />
-<img src="https://img.shields.io/badge/Deployment-Local%20%7C%20Discord-1A1A1A.svg?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Optimization-INT8%20Quantized-1A1A1A.svg?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Mimari-State%20Space%20%2B%20Attention-1A1A1A.svg?style=for-the-badge&logo=github" />
+<img src="https://img.shields.io/badge/Platform-Discord%20Bot-5865F2.svg?style=for-the-badge&logo=discord" />
+<img src="https://img.shields.io/badge/Optimizasyon-INT8%20Quantized-1A1A1A.svg?style=for-the-badge" />
 
 </div>
 
 <br><hr><br>
 
-### I. System Overview
+### I. Nedir Bu Mergen?
 
-Mergen Local Model is an enterprise-grade, high-performance artificial intelligence architecture designed for isolated, local-only environments. Stripped of all redundant conversational algorithms, it operates as a pure, analytical processing engine providing deterministic outputs.
-
-<br>
-
-### II. Engineering Capabilities
-
-<ul>
-  <li><b>Dynamic Quantization:</b> Executes real-time 8-bit precision compression for CPU-only environments. Guarantees extremely low-latency inference without requiring dedicated GPU clusters.</li>
-  <li><b>Neural Variance Routing:</b> An integrated deterministic filter that monitors token entropy at runtime, instantly terminating hallucinatory probability branches and enforcing strict logical paths.</li>
-  <li><b>Continuous Deployment:</b> Features an embedded Discord streaming pipeline fortified with hardware-level thread-locking (Mutex) for 24/7 uninterrupted service.</li>
-</ul>
+**Mergen**, yerel bilgisayarında çalışan, DeepSeek'in DSpark spekülatif kod çözme sistemiyle güçlendirilmiş özel bir yapay zeka modelidir. Discord'da insanlarla sohbet eden, samimi, eğlenceli ve zeki bir dijital karakterdir. Bir asistan ya da bot DEĞİLDİR — gerçek bir insan gibi hissettiren bir sohbet arkadaşıdır.
 
 <br>
 
-### III. Deployment Protocol
+### II. Özellikler
 
-Execute the following commands to initialize the localized environment:
+- **Tamamen Yerel Çalışır** — GPU'ya gerek yok, her şey CPU üzerinde INT8 quantize ile çalışır
+- **DSpark Spekülatif Kod Çözme** — Küçük model, büyük model hızında çıktı üretir
+- **Discord Entegrasyonu** — Gerçek zamanlı mesaj akışı, sunucu emojileri, rate-limit koruması
+- **Özel Mimari** — Attention + MoE + State Space hibrit model
+- **Türkçe Karakter** — Mergen, doğal ve akıcı Türkçe konuşur
 
-<pre><code>git clone https://github.com/YOUR_USERNAME/MergenLocalModel.git
+<br>
+
+### III. Kurulum
+
+```bash
+git clone https://github.com/theayzek01/MergenLocalModel.git
 cd MergenLocalModel
-pip install -r requirements.txt</code></pre>
-
-Launch the centralized control interface:
-
-<pre><code>Mergen_Center.bat</code></pre>
+pip install -r requirements.txt
+```
 
 <br>
 
-### IV. Architectural Modules
+### IV. Kullanım
 
-<table>
-  <thead>
-    <tr>
-      <th width="30%">Module</th>
-      <th width="70%">Technical Function</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><b>main.py</b></td>
-      <td>The primary inference engine, responsible for executing the localized TUI and entropy logic.</td>
-    </tr>
-    <tr>
-      <td><b>discord_bot.py</b></td>
-      <td>The continuous deployment bridge, handling multi-threaded server requests and live data streaming.</td>
-    </tr>
-    <tr>
-      <td><b>mergen/core.py</b></td>
-      <td>The foundational tensor matrix, defining the custom state-space architecture.</td>
-    </tr>
-  </tbody>
-</table>
+**Terminal Arayüzü:**
+```bash
+python main.py
+```
+
+**Discord Botu:**
+```bash
+python discord_bot.py
+```
+
+<br>
+
+### V. Dosya Yapısı
+
+| Dosya | Açıklama |
+|---|---|
+| **main.py** | Terminal kullanıcı arayüzü ve model seçimi |
+| **discord_bot.py** | Discord bot altyapısı, streaming, emoji desteği |
+| **mergen/core.py** | Model çekirdek mimarisi (state-space + attention) |
+| **mergen/attention.py** | Çoklu sorgu dikkat mekanizması |
+| **mergen/moe.py** | Karışık uzman katmanları |
+| **mergen/dspark.py** | DSpark spekülatif kod çözme motoru |
+| **mergen/parallel_backbone.py** | Paralel işlem birimi |
+| **mergen/tokenizer.py** | Tokenleştirici |
+| **mergen/dataset.py** | Veri seti yönetimi |
+| **mergen/train.py** | Eğitim döngüsü |
+| **mergen/generate.py** | Çıktı üretme motoru |
 
 <br><hr>
 
-<div align="right">
-  <p><small><i>Developed for absolute precision and zero latency.</i></small></p>
+<div align="center">
+  <p><small><i>Sadece yerel. Sadece hızlı. Sadece Mergen.</i></small></p>
 </div>

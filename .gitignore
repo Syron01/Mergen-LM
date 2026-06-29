@@ -17,3 +17,6 @@ test_data.txt
 # Keys and Secrets
 .env
 secret*.txt
+
+# Session logs
+*.jsonl

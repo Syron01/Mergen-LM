@@ -8,14 +8,18 @@ import asyncio
 import threading
 import time
 import traceback
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # DISCORD BOT TOKEN
-TOKEN = "YOUR_DISCORD_TOKEN_HERE"
+TOKEN = os.getenv("DISCORD_TOKEN")
 
 # Sessiz HF ve Stabilite Ayarlari
 os.environ["HF_HUB_DISABLE_SYMLINKS_WARNING"] = "1"
 os.environ["TRANSFORMERS_VERBOSITY"] = "error"
-os.environ["HF_TOKEN"] = "YOUR_HUGGINGFACE_TOKEN_HERE"
+if os.getenv("HF_TOKEN"):
+    os.environ["HF_TOKEN"] = os.getenv("HF_TOKEN")
 
 # 7/24 Calisma Icin CPU Islemci Kilidi (Ayni anda 50 kisi yazsa bile kilitlenmeyi onler, siraya alir)
 generation_lock = threading.Lock()
@@ -81,9 +85,10 @@ async def on_message(message):
 
             custom_emojis_text = ""
             if message.guild:
-                guild_emojis = [f"<:{e.name}:{e.id}>" for e in message.guild.emojis][:15]
+                # Sunucudaki emojileri topla (Context sinirini patlatmamak icin maksimum 50 adede kadar alir)
+                guild_emojis = [f"<:{e.name}:{e.id}>" for e in message.guild.emojis][:50]
                 if guild_emojis:
-                    custom_emojis_text = "\nBazi Ozel Sunucu Emojileri (Bunlari metinlerinde kullanabilirsin): " + " ".join(guild_emojis)
+                    custom_emojis_text = "\nBu sunucudaki su özel emojileri mesajlarinda bol bol kullan: " + " ".join(guild_emojis)
 
             sys_prompt = (
                 f"Senin adın Mergen. Sen bir yapay zeka, asistan veya bot DEĞİLSİN!\n"
@@ -139,10 +144,10 @@ async def on_message(message):
             for new_text in streamer:
                 generated_text += new_text
                 
-                # Discord Ban (Rate Limit) korumasi
-                if time.time() - last_edit_time > 1.5:
+                # Discord Ban (Rate Limit) korumasi altinda "smooth" akis
+                if time.time() - last_edit_time > 0.8:
                     try:
-                        await reply_msg.edit(content=generated_text + " ✍️")
+                        await reply_msg.edit(content=generated_text) # Kalem emojisi silindi, saf pürüzsüz akış
                         last_edit_time = time.time()
                     except discord.errors.HTTPException:
                         pass 
