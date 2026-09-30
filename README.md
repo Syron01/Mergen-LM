@@ -36,8 +36,8 @@
 ### III. Kurulum
 
 ```bash
-git clone https://github.com/theayzek01/MergenLocalModel.git
-cd MergenLocalModel
+git clone https://github.com/theayzek01/Mergen-LM.git
+cd Mergen-LM
 pip install -r requirements.txt
 ```
 
